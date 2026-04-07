@@ -18,9 +18,15 @@
 	</licenses>
 
 	<!-- eGovFramework Web Parent 설정 -->
+<!--	<parent>-->
+<!--		<groupId>org.egovframe.web</groupId>-->
+<!--		<artifactId>egovframe-web-config-parent</artifactId>-->
+<!--		<version>5.0.0</version>-->
+<!--	</parent>-->
+	<!-- eGovFramework Boot Parent 설정 -->
 	<parent>
-		<groupId>org.egovframe.web</groupId>
-		<artifactId>egovframe-web-config-parent</artifactId>
+		<groupId>org.egovframe.boot</groupId>
+		<artifactId>egovframe-boot-starter-parent</artifactId>
 		<version>5.0.0</version>
 	</parent>
 
@@ -56,9 +62,35 @@
 		<commons-beanutils.version>1.11.0</commons-beanutils.version>
 		<protobuf.java.version>3.25.5</protobuf.java.version>
 		<parsson.version>1.1.7</parsson.version>
+		<!-- Boot parent에서 관리하지 않는 의존성 버전 -->
+		<jakarta.servlet.jsp-api.version>4.0.0</jakarta.servlet.jsp-api.version>
+		<cglib.version>3.3.0</cglib.version>
+		<antlr4.version>4.13.2</antlr4.version>
+		<commons-compress.version>1.28.0</commons-compress.version>
+		<icu4j.version>77.1</icu4j.version>
+		<jakarta.json.version>2.0.1</jakarta.json.version>
+		<yasson.version>3.0.4</yasson.version>
 	</properties>
 
 	<dependencies>
+		<!-- spring boot dependency start -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+			<exclusions>
+				<exclusion>
+					<groupId>org.springframework.boot</groupId>
+					<artifactId>spring-boot-starter-logging</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+
+		<dependency>
+			<groupId>org.apache.tomcat.embed</groupId>
+			<artifactId>tomcat-embed-jasper</artifactId>
+		</dependency>
+		<!-- spring boot dependency end -->
+
 		<!-- 표준프레임워크 실행환경 -->
 		<dependency>
 			<groupId>org.egovframe.rte</groupId>
@@ -83,6 +115,7 @@
 		<dependency>
 			<groupId>org.egovframe.rte</groupId>
 			<artifactId>egovframe-rte-fdl-crypto</artifactId>
+			<version>${egovframe.rte.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>org.egovframe.rte</groupId>
@@ -109,6 +142,7 @@
 		<dependency>
 			<groupId>jakarta.servlet.jsp</groupId>
 			<artifactId>jakarta.servlet.jsp-api</artifactId>
+			<version>${jakarta.servlet.jsp-api.version}</version>
 			<scope>provided</scope>
 		</dependency>
 		<!-- JSTL 태그의 표준 사양 -->
@@ -179,14 +213,17 @@
 		<dependency>
 			<groupId>cglib</groupId>
 			<artifactId>cglib</artifactId>
+			<version>${cglib.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>org.antlr</groupId>
 			<artifactId>antlr4</artifactId>
+			<version>${antlr4.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>org.apache.commons</groupId>
 			<artifactId>commons-compress</artifactId>
+			<version>${commons-compress.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>org.hsqldb</groupId>
@@ -210,14 +247,17 @@
 		<dependency>
 			<groupId>com.ibm.icu</groupId>
 			<artifactId>icu4j</artifactId>
+			<version>${icu4j.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>org.eclipse</groupId>
 			<artifactId>yasson</artifactId>
+			<version>${yasson.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>org.glassfish</groupId>
 			<artifactId>jakarta.json</artifactId>
+			<version>${jakarta.json.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>org.junit.jupiter</groupId>
